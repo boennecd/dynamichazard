@@ -4,7 +4,7 @@ CRAN archived `dynamichazard` on 2023-09-01 because the `ddhazard` vignette need
 
 ## Test environments
 
-R CMD check reported zero errors and zero warnings in all six environments. It reported two distinct NOTEs.
+R CMD check reported zero errors and zero warnings in all six environments. The local Debian check included CRAN incoming checks. The five hosted checks used `_R_CHECK_CRAN_INCOMING_=false`. R CMD check reported two distinct NOTEs.
 
 - **Archival.** The incoming check identified a new submission for a previously archived package.
 - **Test fixtures.** R-devel flagged the deprecated `.Dim` and `.Names` arguments to `structure()` in existing test fixtures. The tests passed.
