@@ -32,3 +32,5 @@ tests/testthat/pf-internals
 data-raw
 TODO
 ^\.github$
+
+^AGENTS[.]md$
