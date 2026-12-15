@@ -56,16 +56,38 @@ jobs:
           token: ${{ secrets.RHUB_TOKEN }}
           job-config: ${{ matrix.config.job-config }}
       - name: Install vignette tools on Fedora
-        if: matrix.config.name == 'gcc-asan'
+        if: matrix.config.name == 'gcc-asan' || matrix.config.name == 'valgrind'
         run: |
           dnf install -y pandoc ghostscript qpdf texlive-scheme-small \
             texlive-algorithms texlive-algorithmicx texlive-enumitem texlive-grfext \
             texlive-framed texlive-natbib texlive-booktabs texlive-upquote \
             texlive-float texlive-xcolor texlive-epstopdf-pkg
+      - name: Install vignette tools on Ubuntu
+        if: matrix.config.name == 'clang-asan' || matrix.config.name == 'clang-ubsan'
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ghostscript qpdf texlive-latex-extra texlive-fonts-recommended texlive-science lmodern
+      - name: Check PDF tools and enable vignette compaction
+        if: contains(fromJSON('["gcc-asan","valgrind","clang-asan","clang-ubsan"]'), matrix.config.name)
+        run: |
           pdflatex --version
           gs --version
           qpdf --version
           echo "BUILD_ARGS=${BUILD_ARGS:+$BUILD_ARGS }--compact-vignettes=gs+qpdf" >> "$GITHUB_ENV"
+      # The image's R launcher preloads libasan into child processes. Fedora
+      # pdfTeX trips ASan in t1_subset_ascii_part while embedding Type 1 fonts.
+      - name: Keep the R sanitizer preload out of pdflatex
+        if: matrix.config.name == 'gcc-asan'
+        run: |
+          mkdir -p "$RUNNER_TEMP/tex-bin"
+          cat > "$RUNNER_TEMP/tex-bin/pdflatex" <<'EOF'
+          #!/bin/sh
+          unset LD_PRELOAD
+          exec /usr/bin/pdflatex "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/tex-bin/pdflatex"
+          echo "$RUNNER_TEMP/tex-bin" >> "$GITHUB_PATH"
       - name: Install the OpenBLAS runtime required by Fedora R binaries
         if: matrix.config.name == 'gcc-asan'
         run: dnf install -y openblas-threads
