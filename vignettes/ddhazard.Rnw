@@ -214,7 +214,8 @@ We will introduce the setup and discrete model in the following paragraphs. We a
 
 << echo=FALSE>>=
 library(survival)
-source("../R/sims.R")
+test_sim_func_logit <- utils::getFromNamespace(
+  x = "test_sim_func_logit", ns = "dynamichazard")
 
 start_fun <- function(t_0 = t_0, t_max = t_max) max(0, runif(1, t_0 - t_max, t_max - 1 - 1e-8))
 
