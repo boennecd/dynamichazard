@@ -33,17 +33,19 @@
 #ifndef THREAD_POOL_H
 #define THREAD_POOL_H
 
+#include <atomic>
 #include <deque>
 #include <future>
 #include <memory>
 #include <functional>
-#include <iostream>
+#include <thread>
 #include <iostream>
 #include <mutex>
 #include <condition_variable>
 #include <queue>
 #include <type_traits>
 #include <utility>
+#include <vector>
 
 /*
  Listing 6.6 A thread-safe queue with fine-grained locking
