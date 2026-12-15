@@ -311,13 +311,13 @@ ddhazard = function(
     dimnames(result$Q_0) <- list(tmp_names, tmp_names)
 
   if(model == "logit") {
-    family <- Module("dd_logistic")
+    family <- loadModule(module = "dd_logistic")
 
   } else if(model %in% exp_model_names) {
-    family <- Module("dd_exponential")
+    family <- loadModule(module = "dd_exponential")
 
   } else if(model == "cloglog") {
-    family <- Module("dd_cloglog")
+    family <- loadModule(module = "dd_cloglog")
 
   } else {
     family <- NULL
