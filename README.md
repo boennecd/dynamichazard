@@ -6,16 +6,20 @@ The `dynamichazard` package estimates time-varying effects in survival analysis.
 
 ## Installation
 
-`dynamichazard` requires R 4.0 or later. Install the package from GitHub.
+`dynamichazard` requires R 4.0 or later. Install the package from CRAN.
+
+``` r
+install.packages(pkgs = "dynamichazard")
+```
+
+Use `browseVignettes(package = "dynamichazard")` to open the package vignettes.
+
+Install the development version from GitHub.
 
 ``` r
 # install.packages(pkgs = "remotes")
 remotes::install_github(repo = "boennecd/dynamichazard")
 ```
-
-When a version is available on CRAN, you can install it with `install.packages(pkgs = "dynamichazard")`.
-
-After installing from CRAN, use `browseVignettes(package = "dynamichazard")` to open the package vignettes.
 
 ## Example - ddhazard
 
