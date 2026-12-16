@@ -1,3 +1,8 @@
+# dynamichazard 1.0.3
+
+* Fix `PF_EM()` formulas that use `.` with separate fixed and random effects.
+* Require R 4.0 or later and use the default C++ standard selected by R. Fix compilation with recent Apple Clang versions.
+
 # dynamichazard 1.0.2
 * fix issues due to a new version of RcppArmadillo (0.11.4.0.1).
 

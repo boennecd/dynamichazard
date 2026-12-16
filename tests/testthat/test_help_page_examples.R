@@ -565,8 +565,8 @@ test_that("'PF_get_score_n_hess' gives previous results", {
     random = ~ age, model = "exponential",
     data = .lung, by = 50, id = 1:nrow(.lung), type = "VAR", Q_0 = diag(1, 2),
     fixed_effects = c(-6.3, 0.42, 0.22),
-    Q = structure(c(0.068, -0.044, -0.044, 0.039), .Dim = c(2L, 2L)),
-    Fmat = structure(c(0.67, 0.23, -0.24, 0.63), .Dim = c(2L, 2L)),
+    Q = structure(c(0.068, -0.044, -0.044, 0.039), dim = c(2L, 2L)),
+    Fmat = structure(c(0.67, 0.23, -0.24, 0.63), dim = c(2L, 2L)),
     max_T = 800,
     control = PF_control(
       N_fw_n_bw = 250, N_first = 1000, N_smooth = 500, covar_fac = 1.1,

@@ -91,7 +91,7 @@ test_that("`linear_mapper`s gives expected result", {
   A <- structure(
     c(0.157, 0.025, 1.14, -2.055, -0.376, -0.837, -0.414,
       -0.627, 0.272, -0.574, 0.526, -0.088, 0.566, 0.809, -0.198),
-    .Dim = c(5L, 3L))
+    dim = c(5L, 3L))
   x <- rnorm(3)
   z <- rnorm(5)
   X <- matrix(rnorm(3 * 3), 3)

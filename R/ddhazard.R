@@ -57,7 +57,7 @@ if(getRversion() >= "2.15.1")
 #' \item{F_}{matrix which map from one state vector to the next.}
 #' \item{method}{method used in the E-step.}
 #' \item{est_Q_0}{\code{TRUE} if \code{Q_0} was estimated in the EM-algorithm.}
-#' \item{family}{Rcpp \code{\link{Module}} with C++ functions used for estimation given the \code{model} argument.}
+#' \item{family}{Rcpp \code{\link[Rcpp]{Module}} with C++ functions used for estimation given the \code{model} argument.}
 #' \item{discrete_hazard_func}{the hazard function corresponding to the \code{model} argument.}
 #' \item{terms}{the \code{\link{terms}} object used.}
 #' \item{has_fixed_intercept}{\code{TRUE} if the model has a time-invariant intercept.}
@@ -311,13 +311,13 @@ ddhazard = function(
     dimnames(result$Q_0) <- list(tmp_names, tmp_names)
 
   if(model == "logit") {
-    family <- Module("dd_logistic")
+    family <- loadModule(module = "dd_logistic")
 
   } else if(model %in% exp_model_names) {
-    family <- Module("dd_exponential")
+    family <- loadModule(module = "dd_exponential")
 
   } else if(model == "cloglog") {
-    family <- Module("dd_cloglog")
+    family <- loadModule(module = "dd_cloglog")
 
   } else {
     family <- NULL
