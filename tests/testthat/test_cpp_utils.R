@@ -114,7 +114,7 @@ test_that("selection_matrix_map gives correct results", {
   X <- structure(c(
     -0.08, -1.83, 1.99, -0.19, -1.55, 0.9, 0.1, 2.05, 0.04, 0.2, -0.03,
     -0.37, -0.76, -0.16, 1.44, -1.03, -0.36, 0.2, -0.03, 0.54, 0.15, -0.09,
-    -0.18, 0.25), .Dim = c(3L, 8L))
+    -0.18, 0.25), dim = c(3L, 8L))
 
   expect_equal(
     selection_matrix_map_vec_test(L, x, FALSE), L %*% x)

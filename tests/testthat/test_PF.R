@@ -774,7 +774,7 @@ test_that("A few iterations with `type = \"VAR\"' yields the same as before", {
 
 test_that("Commutation matrix is correct", {
   A <- structure(c(0.96, 0.27, -0.25, -1.67, 0.63, 0.12, 1.29, 0.31),
-                 .Dim = c(4L, 2L))
+                 dim = c(4L, 2L))
   expect_equal(as.vector(t(A)), drop(.get_cum_mat(4, 2) %*% as.vector(A)))
   expect_equal(as.vector(A), drop(.get_cum_mat(2, 4) %*% as.vector(t(A))))
 })
@@ -986,16 +986,16 @@ test_that("sampling with a t-distribution gives previous results", {
 
 test_that("`get_Q_0` returns a real matrix also when `Fmat` has a complex eigendecomposition", {
   Fmat <- structure(c(0.657881453882877, 0.29770504266233, -0.0894041006717788,
-                      0.361585659007044), .Dim = c(2L, 2L))
+                      0.361585659007044), dim = c(2L, 2L))
   Qmat <- structure(c(0.037357449287092, -0.00781178357213716, -0.00781178357213716,
-                      0.0205796045976825), .Dim = c(2L, 2L))
+                      0.0205796045976825), dim = c(2L, 2L))
 
   out <- get_Q_0(Qmat = Qmat, Fmat = Fmat)
   expect_true(!is.complex(out))
   expect_equal(
     out,
     structure(c(0.065269831500739, 0.00500931948325941, 0.0050093194832594,
-                0.031570480294995), .Dim = c(2L, 2L)))
+                0.031570480294995), dim = c(2L, 2L)))
 })
 
 test_that("'PF_forward_filter' gives the same as 'PF_EM' when it should", {
@@ -1494,8 +1494,8 @@ test_that("'PF_get_score_n_hess' gives the same as an R implementation", {
   pf_fit <- suppressWarnings(PF_EM(
     Surv(time, status == 2) ~ ddFixed(ph.ecog) + ddFixed(age) + age,
     data = .lung, by = 50, id = 1:nrow(.lung), Q_0 = diag(1, 2),
-    Fmat = structure(c(0.96, -0.00045, 0.066, 0.37), .Dim = c(2L, 2L)),
-    Q = structure(c(0.071, -0.055, -0.055, 0.058), .Dim = c(2L, 2L)),
+    Fmat = structure(c(0.96, -0.00045, 0.066, 0.37), dim = c(2L, 2L)),
+    Q = structure(c(0.071, -0.055, -0.055, 0.058), dim = c(2L, 2L)),
     max_T = 800, fixed_effects = c(0.36, 0.1), type = "VAR",
     control = PF_control(
       N_fw_n_bw = 500, N_first = 2500, N_smooth = 100,
