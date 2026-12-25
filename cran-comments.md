@@ -10,8 +10,8 @@ The Debian check and each win-builder check reported one incoming NOTE. This is 
 
 ## Test environments
 
-- Debian GNU/Linux 13, x86_64, R 4.6.2, GCC and GNU Fortran 14.2.0 with OpenMP. I built the package with `--compact-vignettes=both` and ran `R CMD check --as-cran` with incoming checks enabled. The PDF size check, examples, tests, vignette rebuilds and manuals passed.
-- Win-builder, Windows Server 2022, x64, GCC 14.3.0 UCRT, with R 4.5.3, R 4.6.2 and R-devel r91115. All three passed the PDF size check and rebuilt the vignettes successfully.
+- Debian GNU/Linux 13, x86_64, R 4.6.2, GCC and GNU Fortran 14.2.0 with OpenMP. I ran `R CMD check --as-cran` with incoming checks enabled.
+- Win-builder, Windows Server 2022, x64, GCC 14.3.0 UCRT, with R 4.5.3, R 4.6.2 and R-devel r91115.
 
 The five GitHub Actions checks used `--no-manual --as-cran` with `_R_CHECK_CRAN_INCOMING_=false`. All reported status OK.
 
