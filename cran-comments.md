@@ -13,11 +13,11 @@ The Debian check and each win-builder check reported one incoming NOTE. This is 
 - Debian GNU/Linux 13, x86_64, R 4.6.2, GCC and GNU Fortran 14.2.0 with OpenMP. I ran `R CMD check --as-cran` with incoming checks enabled.
 - Win-builder, Windows Server 2022, x64, GCC 14.3.0 UCRT, with R 4.5.3, R 4.6.2 and R-devel r91115.
 
-The five standard GitHub Actions checks used `--no-manual --as-cran` with `_R_CHECK_CRAN_INCOMING_=false`. All reported status OK.
+The five standard GitHub Actions checks used `--no-manual --as-cran` with `_R_CHECK_CRAN_INCOMING_=false`. Four reported status OK. Ubuntu R-devel reported the same native registration NOTE as the GCC sanitizer check below.
 
 - macOS Tahoe 26.7.3, arm64, R 4.6.2, Apple Clang 21.0.0.
 - Windows Server 2022, x64, R 4.6.2 UCRT, GCC 14.3.0.
-- Ubuntu 26.04.1 LTS, x86_64, GCC 15.2.0, with R 4.5.3, R 4.6.2 and R-devel r91103.
+- Ubuntu 26.04.1 LTS, x86_64, GCC 15.2.0, with R 4.5.3, R 4.6.2 and R-devel r91153.
 
 ## R-hub checks
 
