@@ -173,7 +173,7 @@ test_that("get_survival_case_weights_and_data works when columns names are alrea
       x = c(2, 1, 0, 2, 1, 0),
       Y.1 = c(FALSE, FALSE, FALSE, TRUE, FALSE, FALSE), t.1 = c(1, 1, 1, 2, 2, 2),
       weights.1 = c(1, 1, 1, 1, 1, 1)),
-      .Names = c("id", "Y", "weights", "t", "x", "Y.1", "t.1", "weights.1"),
+      names = c("id", "Y", "weights", "t", "x", "Y.1", "t.1", "weights.1"),
       row.names = c(NA, -6L), class = "data.frame"))
 
   expect_warning(
@@ -209,7 +209,7 @@ test_that("get_survival_case_weights_and_data works with observation in counting
       Y = c(FALSE, FALSE, FALSE, FALSE, FALSE, TRUE),
       t = c(1, 1, 2, 3, 4, 4),
       weights = c(1, 1, 1, 1, 1, 1)),
-      .Names = c("id", "tstart", "tstop", "event", "x", "Y", "t", "weights"),
+      names = c("id", "tstart", "tstop", "event", "x", "Y", "t", "weights"),
       row.names = c(NA, -6L), class = "data.frame"))
 
   res <- get_survival_case_weights_and_data(
@@ -223,7 +223,7 @@ test_that("get_survival_case_weights_and_data works with observation in counting
       Y = c(0, 0, 1), id = c(1, 2, 1),
       tstart = c(0, 0, 3), tstop = c(0.5, 4, 4),
       event = c(FALSE, FALSE, TRUE), x = c(1L, 3L, 2L), weights = c(1, 4, 1)),
-      .Names = c("Y", "id", "tstart", "tstop", "event", "x", "weights"),
+      names = c("Y", "id", "tstart", "tstop", "event", "x", "weights"),
       row.names = c(NA, -3L), class = "data.frame"))
 
   dat <- data.frame(
@@ -245,6 +245,6 @@ test_that("get_survival_case_weights_and_data works with observation in counting
       tstop = c(1, 4, 4, 4, 4), event = c(FALSE, FALSE, FALSE, FALSE, FALSE),
       x = c(1L, 4L, 4L, 4L, 4L), Y = c(FALSE, FALSE, FALSE, FALSE, FALSE),
       t = c(1, 1, 2, 3, 4), weights = c(1, 1, 1, 1, 1)),
-      .Names = c("id", "tstart", "tstop", "event", "x", "Y", "t", "weights"),
+      names = c("id", "tstart", "tstop", "event", "x", "Y", "t", "weights"),
       row.names = c(NA, -5L), class = "data.frame"))
 })

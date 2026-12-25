@@ -49,6 +49,6 @@
 #' }
 #'
 #' @source
-#' Raw data from \url{https://www.backblaze.com/b2/hard-drive-test-data.html}.
+#' Raw data from \url{https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data}.
 #' Data have been processed to get a start-stop \code{data.frame} format.
 "hds"

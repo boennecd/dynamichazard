@@ -1,6 +1,7 @@
-#' @importFrom Rcpp loadModule Module
-loadModule("dd_exponential")
-loadModule("dd_logistic")
+#' @importFrom Rcpp loadModule
+loadModule(module = "dd_exponential")
+loadModule(module = "dd_logistic")
+loadModule(module = "dd_cloglog")
 
 cur_load = if(exists(".onLoad()")) .onLoad else function() { NULL }
 .onLoad <- function(libname, pkgname){
